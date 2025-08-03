@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.vscode/**'
+      - '.idea/**'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  presentation-contracts-validate:
+    name: Run presentation-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/presentation-contracts-ci.yaml
+
+  presentation-contracts-release:
+    name: Run presentation-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/presentation-contracts-cd.yaml
+    needs: presentation-contracts-validate
+
+  presentation-frontend-validate:
+    name: Run presentation-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/presentation-frontend-ci.yaml
+
+  presentation-frontend-release:
+    name: Run presentation-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/presentation-frontend-cd.yaml
+    needs: presentation-frontend-validate

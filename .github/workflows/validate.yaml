@@ -1,0 +1,14 @@
+name: Pull Request validation
+
+on: [pull_request]
+
+
+jobs:
+  presentation-contracts-ci:
+    name: Run presentation-contracts validation
+    uses: ./.github/workflows/presentation-contracts-ci.yaml
+
+  presentation-frontend-ci:
+    name: Run presentation-frontend validation
+    uses: ./.github/workflows/presentation-frontend-ci.yaml
+
